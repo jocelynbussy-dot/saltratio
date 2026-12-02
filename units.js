@@ -10,7 +10,7 @@ var SALT_G_PER_TSP = {
   morton: { name: "small-crystal salt", g: 4.8 },
   diamond: { name: "flaky salt", g: 2.8 }
 };
-var SALT_OPTIONS = '<option value="table">Fine grains: table salt, fine sea salt, rock salt</option>' +
+var SALT_OPTIONS = '<option value="table">Fine grains: table salt, fine sea salt</option>' +
   '<option value="morton">Small crystals: coarse kosher salt (e.g. Morton in the US)</option>' +
   '<option value="diamond">Light flakes: flaky salt, flaky kosher salt (e.g. Diamond Crystal)</option>';
 document.addEventListener("DOMContentLoaded", function () {
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (s && !s.options.length) {
     s.innerHTML = SALT_OPTIONS;
     var h = document.createElement("p"); h.className = "hint";
-    h.textContent = "Pick by the look of the grain. Only the spoons change: the grams are the same for any salt.";
+    h.textContent = "Pick by the look of the grain (ground rock salt counts as fine). Only the spoons change: the grams are the same for any salt.";
     s.parentNode.insertBefore(h, s.nextSibling);
   }
 });
@@ -33,14 +33,19 @@ function fmtG(g) {
   if (g >= 100) return Math.round(g) + " g";
   return g.toFixed(1).replace(/\.0$/, "") + " g";
 }
+// Spoons rounded to the nearest quarter and written as kitchen fractions (ergonomics pass, 02.12.2026).
+function qtr(x) {
+  var q = Math.round(x * 4) / 4, w = Math.floor(q), f = ["", "1/4", "1/2", "3/4"][Math.round((q - w) * 4)];
+  return (w ? w + (f ? " " : "") : "") + (f || (w ? "" : "1/4"));
+}
 function fmtSpoons(g, saltKey) {
-  var tsp = g / SALT_G_PER_TSP[saltKey].g;
+  var tsp = g / SALT_G_PER_TSP[saltKey].g, n = SALT_G_PER_TSP[saltKey].name;
   if (tsp >= 9) {
     var tbsp = tsp / 3;
-    if (tbsp >= 8) return "about " + (tbsp / 16).toFixed(2).replace(/\.?0+$/, "") + (tbsp / 16 > 1 ? " cups of " : " cup of ") + SALT_G_PER_TSP[saltKey].name;
-    return "about " + tbsp.toFixed(1).replace(/\.0$/, "") + " tablespoons of " + SALT_G_PER_TSP[saltKey].name;
+    if (tbsp >= 8) { var c = tbsp / 16; return "about " + qtr(c) + (c > 1.125 ? " cups of " : " cup of ") + n; }
+    return "about " + qtr(tbsp) + " tablespoons of " + n;
   }
-  return "about " + tsp.toFixed(1).replace(/\.0$/, "") + " teaspoons of " + SALT_G_PER_TSP[saltKey].name;
+  return "about " + qtr(tsp) + (tsp > 1.125 ? " teaspoons of " : " teaspoon of ") + n;
 }
 function presets(groupId, onPick) {
   var g = document.getElementById(groupId);
