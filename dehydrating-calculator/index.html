@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dehydrating Calculator: Oven and Dehydrator Drying Time Chart</title>
+<meta name="description" content="How long to dehydrate in the oven or a dehydrator? Pick the food and weight: get the temperature, drying time, final weight and how long it keeps.">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header>
+  <div class="band"><a class="brand" href="../">Salt Ratio</a><span class="tag">Kitchen calculators by weight</span></div>
+  <nav class="tabs"><a href="../brine-calculator/"><b>Brine</b><span>chicken, turkey, pork</span></a><a href="../fermentation-salt/"><b>Fermentation</b><span>sauerkraut, kimchi, pickles</span></a><a href="../sausage-curing-salt/"><b>Curing</b><span>sausage, bacon, dried meat</span></a><a href="../freeze-dryer-calculator/"><b>Freeze drying</b><span>trays, time, settings</span></a><a href="../dehydrating-calculator/" aria-current="page"><b>Dehydrating</b><span>oven or dehydrator</span></a></nav>
+</header>
+<main>
+<h1>Dehydrating calculator</h1>
+<p class="lead">Dry fruit, vegetables, herbs or jerky in a normal oven or a food dehydrator. Pick the food and how much: you get the temperature, the time, the weight at the end and how long it keeps.</p>
+
+<div class="calc">
+  <div class="step"><i>1</i>What will you dry it in?</div>
+  <div class="presets" id="how"></div>
+
+  <div class="step"><i>2</i>What are you drying?</div>
+  <div id="what"></div>
+
+  <div class="step"><i>3</i><span id="amountStep">How much, before drying?</span></div>
+  <div class="pair">
+    <input id="amount" type="number" step="any" min="0" value="1" inputmode="decimal" aria-labelledby="amountStep">
+    <select id="unit" aria-label="Unit"><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option><option value="oz">oz</option></select>
+  </div>
+  <p class="hint">Weigh it after peeling and slicing.</p>
+
+  <div class="result" id="out" aria-live="polite"></div>
+  <div class="safety" id="safety"></div>
+
+  <div class="switch"><b>Oven drying is not freeze drying.</b> Warm air dries the food; a freeze dryer freezes it and pulls the ice out under vacuum. Oven-dried food keeps for months rather than years, and it turns chewy or crisp instead of light and airy. Have a freeze dryer? <a href="../freeze-dryer-calculator/">Freeze dryer calculator</a></div>
+</div>
+
+<h2>How to dry food in the oven</h2>
+<p>Set the oven to 140 °F (60 °C). Prop the door open 2 to 6 inches (5 to 15 cm) with a wooden spoon so the damp air can leave. Spread the food in one layer on racks or baking sheets lined with parchment, and turn the pieces now and then. An oven thermometer on the rack tells you the real temperature: if your oven doesn't go that low, use its lowest setting with the door wider open and check often. A fan blowing gently into the open door helps; keep children away from a hot open oven.</p>
+<p>An oven takes about twice as long as a dehydrator, sometimes three times.</p>
+
+<h2>How the dehydrating calculator works</h2>
+<p><b>Time:</b> dehydrator times come from university food safety guides (Clemson University). The oven time is the same range doubled.</p>
+<p><b>Weight at the end:</b> each food has its own water content (US Department of Agriculture food tables). Dried fruit keeps about 20% moisture and dried vegetables about 10%, so 1 kg of apples ends near 160 g.</p>
+
+<h2>Dehydrator drying time chart</h2>
+<table>
+  <tr><th>Food</th><th>Dehydrator, 140 °F (60 °C)</th><th>First</th></tr>
+  <tr><td>Apples</td><td>6 to 12 hours</td><td>Lemon or vitamin C dip</td></tr>
+  <tr><td>Bananas</td><td>8 to 10 hours</td><td>Lemon or vitamin C dip</td></tr>
+  <tr><td>Strawberries, blueberries</td><td>24 to 36 hours</td><td>Halve strawberries; cut or pierce blueberries</td></tr>
+  <tr><td>Peaches</td><td>36 to 48 hours for halves, less for slices</td><td>Lemon or vitamin C dip</td></tr>
+  <tr><td>Tomatoes</td><td>10 to 18 hours</td><td>Slice or halve</td></tr>
+  <tr><td>Sweet corn, peas</td><td>6 to 10 and 8 to 10 hours</td><td>Blanch</td></tr>
+  <tr><td>Green beans</td><td>8 to 14 hours</td><td>Blanch 2 minutes</td></tr>
+  <tr><td>Potatoes</td><td>8 to 12 hours</td><td>Blanch</td></tr>
+  <tr><td>Herbs (parsley)</td><td>1 to 2 hours</td><td>Rinse, pat dry</td></tr>
+</table>
+<p class="note">Times vary with thickness, the load and the air in your kitchen. Check early, and trust the dryness test more than the clock.</p>
+
+<h2>Is it dry? Then let it rest</h2>
+<p>Fruit is leathery and bends, with no bead of moisture when you squeeze a piece. Vegetables are crisp or brittle. Cut a few pieces: no damp center. Then condition fruit: pack it loosely in a closed jar for 7 to 10 days and shake it daily. If drops appear on the glass, it goes back in the oven.</p>
+
+<h2>Questions</h2>
+<p><b>How long does dried food keep?</b> 4 months to a year in airtight jars or bags, in a cool, dark place. Fruit keeps about a year at 60 °F (16 °C), about 6 months at 80 °F (27 °C); vegetables about half as long. Home jerky: about 2 weeks at room temperature, longer in the fridge or freezer.</p>
+<p><b>Can I freeze dry without a machine?</b> In a freezer or with dry ice: we don't give a method for it. None of the food safety sources we read (US university extension services and the National Center for Home Food Preservation) has tested it, and a freezer alone leaves the food frozen, not dry and safe on a shelf. Never seal dry ice in an airtight container: the gas can burst it. The oven or a dehydrator is the tested way.</p>
+<p><b>Why dip fruit in lemon or vitamin C?</b> It keeps apples, bananas and peaches from turning brown. Mix 1 teaspoon of vitamin C powder (ascorbic acid) in 2 cups of water, or bottled lemon juice and water half and half, and soak the slices 3 to 5 minutes.</p>
+<p><b>Why blanch vegetables?</b> A short dip in boiling water, then cold water, stops the enzymes that spoil color and taste, and helps them dry evenly.</p>
+</main>
+<footer>Results are a guide for home use; ovens and kitchens vary. <a href="../">More kitchen calculators</a></footer>
+
+<script src="../units.js?v=5"></script>
+<script>
+// Sources read 02.12.2026: recherche/t7-sources-lyophilisation.md (Clemson HGIC times and moisture, USDA water, NCHFP storage and jerky, Penn State oven jerky).
+// d: dehydrator hours. water: % water (USDA). end: moisture left (fruit 20%, vegetables 10%). first: pretreatment.
+var FOODS = [
+  { group: "Fruit", items: [
+    { name: "Apples", d: [6, 12], water: 87, end: 20, first: "Peel if you like, core, slice evenly, then dip 3 to 5 minutes in lemon water or vitamin C water." },
+    { name: "Bananas", d: [8, 10], water: 75, end: 20, first: "Slice evenly, then dip 3 to 5 minutes in lemon water or vitamin C water." },
+    { name: "Strawberries", d: [24, 36], water: 91, end: 20, first: "Halve or slice them." },
+    { name: "Blueberries", d: [24, 36], water: 84, end: 20, first: "Cut each berry in half or pierce the skin, so the water can get out." },
+    { name: "Peaches", d: [36, 48], water: 89, end: 20, first: "Peel, slice, and dip 3 to 5 minutes in lemon water or vitamin C water. Halves take 36 to 48 hours; slices are done sooner, so check early." } ] },
+  { group: "Vegetables", items: [
+    { name: "Tomatoes", d: [10, 18], water: 94, end: 10, first: "Slice or halve; cut side up." },
+    { name: "Sweet corn", d: [6, 10], water: 76, end: 10, first: "Blanch the cobs 4 to 5 minutes, cool, cut off the kernels." },
+    { name: "Peas", d: [8, 10], water: 79, end: 10, first: "Blanch briefly in boiling water, then cool in cold water." },
+    { name: "Green beans", d: [8, 14], water: 90, end: 10, first: "Cut in pieces, blanch 2 minutes, cool in cold water." },
+    { name: "Potatoes", d: [8, 12], water: 77, end: 10, first: "Peel, slice thin, blanch until just tender, cool in cold water." },
+    { name: "Herbs (parsley)", d: [1, 2], first: "Rinse, shake and pat dry. Done when the leaves crumble." } ] },
+  { group: "Meat", items: [
+    { name: "Beef jerky", d: [5, 24], o: [5, 24], jerky: true, first: "Slice lean meat thin. Heat the strips to 160 °F (71 °C) before drying, for example simmered in the marinade, or heat the dried strips 10 minutes in a 275 °F (135 °C) oven after." } ] }
+];
+var HOW = [
+  { name: "Oven", sub: "door open a crack", oven: true },
+  { name: "Dehydrator", sub: "set to 140 °F (60 °C)" }
+];
+var food = FOODS[0].items[0], how = HOW[0];
+
+function both(g) {
+  var metric = fmtG(g), lb = g / 453.592;
+  var imp = lb >= 1 ? lb.toFixed(1).replace(/\.0$/, "") + " lb" : Math.round(g / 28.3495 * 10) / 10 + " oz";
+  return val("unit") === "lb" || val("unit") === "oz" ? imp + " (" + metric + ")" : metric + " (" + imp + ")";
+}
+function buildFoods() {
+  var box = document.getElementById("what");
+  FOODS.forEach(function (grp, gi) {
+    var h = document.createElement("div"); h.className = "group"; h.textContent = grp.group; box.appendChild(h);
+    var row = document.createElement("div"); row.className = "presets"; box.appendChild(row);
+    grp.items.forEach(function (f, i) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = f.name;
+      if (gi === 0 && i === 0) b.className = "on";
+      b.onclick = function () { box.querySelectorAll("button").forEach(function (y) { y.className = ""; }); b.className = "on"; food = f; calc(); };
+      row.appendChild(b);
+    });
+  });
+}
+function buildHow() {
+  var box = document.getElementById("how");
+  HOW.forEach(function (x, i) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = x.name;
+    var s = document.createElement("small"); s.textContent = x.sub; b.appendChild(s);
+    if (i === 0) b.className = "on";
+    b.onclick = function () { box.querySelectorAll("button").forEach(function (y) { y.className = ""; }); b.className = "on"; how = x; calc(); };
+    box.appendChild(b);
+  });
+}
+function calc() {
+  var g = num("amount") * (TO_G[val("unit")] || 0);
+  var out = document.getElementById("out"), safety = document.getElementById("safety");
+  safety.textContent = food.jerky ? "Jerky: the meat must reach 160 °F (71 °C) at some point, before or after drying; drying at 140 °F alone does not make it safe. Raw poultry jerky is not recommended at home." : "";
+  var k = how.oven ? 2 : 1, h = how.oven && food.o ? food.o : [food.d[0] * k, food.d[1] * k];
+  var time = h[0] === h[1] ? h[0] + " hours" : h[0] + " to " + h[1] + " hours";
+  var note = food.jerky ? "Depends on the thickness." : how.oven ? "About twice as long as a dehydrator." : "At 140 °F (60 °C).";
+  var facts = "";
+  if (g && food.water) {
+    var dry = g * (100 - food.water) / (100 - food.end);
+    facts += '<div>Weight at the end<b>' + both(dry) + '</b>about ' + food.end + '% moisture left</div>';
+    facts += '<div>Water that leaves<b>' + both(g - dry) + '</b>from ' + both(g) + '</div>';
+  }
+  var steps = [food.first,
+    how.oven ? "Oven at 140 °F (60 °C), door propped open 2 to 6 inches (5 to 15 cm). One layer; turn the pieces every few hours. Oven won't go that low? Use its lowest setting, open the door wider and check often. Keep children away from the open oven." + (food.jerky ? " Do not go above 170 °F (77 °C)." : "")
+             : "Dehydrator at 140 °F (60 °C). One layer, pieces not touching.",
+    food.jerky ? "Done when a strip bends and cracks but does not snap. Keeps about 2 weeks at room temperature in a closed jar, longer in the fridge."
+    : food.end === 20 ? "Done when leathery, with no moisture when squeezed. Rest it 7 to 10 days in a closed jar, shaking daily, then store in a cool, dark place: about a year."
+    : food.d ? "Done when crisp or brittle. Store airtight in a cool, dark place: about 6 months." : ""];
+  out.innerHTML = '<div class="big">' + time + '</div>' + '<small>' + food.name + ', ' + (how.oven ? "oven" : "dehydrator") + '. ' + note + '</small>' +
+    (facts ? '<div class="facts">' + facts + '</div>' : '') + '<ol>' + steps.filter(Boolean).map(function (s) { return "<li>" + s + "</li>"; }).join("") + '</ol>';
+}
+document.addEventListener("DOMContentLoaded", function () {
+  buildHow(); buildFoods();
+  if ((navigator.language || "") === "en-US") { document.getElementById("unit").value = "lb"; document.getElementById("amount").value = 2; }
+  live(["amount", "unit"], calc);
+});
+</script>
+</body>
+</html>
