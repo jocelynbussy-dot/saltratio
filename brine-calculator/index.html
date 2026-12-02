@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brine Calculator: How Much Salt for Chicken, Turkey and Pork Brine</title>
+<meta name="description" content="Free brine calculator. Pick chicken, turkey or pork and how long you have: get the right brine strength, the grams of salt and the steps, for wet or dry brine.">
+<link rel="stylesheet" href="../style.css?v=3">
+</head>
+<body>
+<header>
+  <div class="band"><a class="brand" href="../">Salt Ratio</a><span class="tag">Salt calculators by weight</span></div>
+  <nav class="tabs"><a href="../brine-calculator/" aria-current="page"><b>Brine</b><span>chicken, turkey, pork</span></a><a href="../fermentation-salt/"><b>Fermentation</b><span>sauerkraut, kimchi, pickles</span></a><a href="../sausage-curing-salt/"><b>Curing</b><span>sausage, bacon, dried meat</span></a></nav>
+</header>
+<main>
+<h1>Brine calculator</h1>
+<p class="lead">Three questions, and you get the salt in grams and what to do. No need to know the right strength: it is picked for you from what you brine and how long you have.</p>
+
+<div class="calc">
+  <div class="step"><i>1</i>What are you brining?</div>
+  <div class="presets" id="what"></div>
+
+  <div class="step"><i>2</i>How long can it brine?</div>
+  <div class="presets" id="when"></div>
+
+  <div class="step"><i>3</i><span id="amountStep">How much water?</span></div>
+  <div class="pair">
+    <input id="amount" type="number" step="any" min="0" value="2" inputmode="decimal" aria-labelledby="amountStep">
+    <select id="unit" aria-label="Unit"></select>
+  </div>
+  <p class="hint" id="amountHint"></p>
+
+  <label for="salt">Salt you have</label>
+  <select id="salt"></select>
+
+  <details class="adjust">
+    <summary>Change the brine strength (<span id="pctShow">5</span>%)</summary>
+    <label for="pct">Salt strength, % of the <span id="pctOf">water</span> weight</label>
+    <input id="pct" type="number" step="0.05" min="0" value="5" inputmode="decimal">
+    <p class="hint">The strength is set from steps 1 and 2. Change it only if your recipe gives another one.</p>
+  </details>
+
+  <div class="result" id="out" aria-live="polite"></div>
+  <div class="warn" id="warn"></div>
+</div>
+
+<div class="health">
+  <b>Worried about salt?</b>
+  A brine seasons the meat; it does not have to make it salty. The meat takes up only part of the salt in a wet brine, but brined meat is still saltier than plain meat, so skip extra salt at the table. A dry brine at 0.75 to 1% is about what you would sprinkle on anyway, only spread evenly and given time to sink in. Weighing lets you use exactly what is needed, and no more.
+</div>
+
+<h2>How the brine calculator works</h2>
+<p><b>Wet brine:</b> the salt is a percentage of the water weight. A 5% brine means 50 g of salt in each litre (1000 g) of water. Recipes range from about 3 to 6% for poultry and pork: the stronger the brine, the shorter the time.</p>
+<p><b>Dry brine:</b> the salt is a percentage of the meat weight. Around 0.75 to 1% seasons the meat all the way through without tasting salty. Spread the salt evenly, then leave the meat in the fridge.</p>
+<p><b>Spoons</b> are only a guide. A teaspoon of flaky salt weighs about half as much as a teaspoon of fine salt, which is why recipes that say "1 cup of salt" go wrong so often. A kitchen scale removes the guesswork.</p>
+
+<h2>Typical brine strengths and times</h2>
+<table>
+  <tr><th>What</th><th>Brine</th><th>Time</th></tr>
+  <tr><td>Chicken pieces</td><td>Wet, 5% or 3%</td><td>1 to 2 hours, or 4 to 6 hours</td></tr>
+  <tr><td>Whole chicken</td><td>Wet, 5% or 3%</td><td>4 to 6 hours, or overnight</td></tr>
+  <tr><td>Whole turkey</td><td>Wet, 5% or 3%</td><td>6 to 12 hours, or 12 to 24 hours</td></tr>
+  <tr><td>Pork chops</td><td>Wet, 5% or 3%</td><td>1 to 2 hours, or 4 to 6 hours</td></tr>
+  <tr><td>Pork roast</td><td>Wet, 4% or 3%</td><td>8 to 12 hours, or about 1 day</td></tr>
+  <tr><td>Chicken or turkey</td><td>Dry, 0.75%</td><td>12 hours to 3 days</td></tr>
+  <tr><td>Pork, steak</td><td>Dry, 1%</td><td>1 hour to 2 days</td></tr>
+</table>
+<p class="note">Keep brining meat in the fridge, below 4 °C (40 °F). If the meat was sold "enhanced" or "pre-brined" (check the label for added salt solution), skip the brine: it is already salted. The same goes for kosher poultry.</p>
+
+<h2>Questions</h2>
+<p><b>Can I reuse a brine?</b> No. Raw meat has been in it. Make a fresh one each time.</p>
+<p><b>Should I rinse after brining?</b> After a wet brine, pat the meat dry; rinsing is optional. After a dry brine, do not rinse: the salt has already gone in.</p>
+<p><b>Sugar in the brine?</b> Optional. It adds browning and a little sweetness, and does not change the salt amount.</p>
+</main>
+<footer>Results are a guide for home cooking. Weigh your salt for best results. <a href="../">More salt calculators</a></footer>
+
+<script src="../units.js?v=3"></script>
+<script>
+// What, then how long: each choice sets the method, the strength and the time. Values reviewed 01.12.2026.
+var FOODS = [
+  { name: "Chicken pieces", liters: 2, water: "Enough to cover: about 1 to 2 litres (1 to 2 quarts) per kg of pieces.", options: [
+    { label: "1 to 2 hours", mode: "wet", pct: 5 }, { label: "4 to 6 hours", mode: "wet", pct: 3 },
+    { label: "Overnight, dry", time: "12 to 24 hours", mode: "dry", pct: 0.75 } ] },
+  { name: "Whole chicken", liters: 4, water: "Enough to cover in a pot: often 3 to 4 litres (about 1 gallon).", options: [
+    { label: "4 to 6 hours", mode: "wet", pct: 5 }, { label: "Overnight", time: "8 to 12 hours", mode: "wet", pct: 3 },
+    { label: "1 to 2 days, dry", time: "1 to 2 days", mode: "dry", pct: 0.75 } ] },
+  { name: "Whole turkey", liters: 10, cooler: true, water: "Enough to cover in a cooler or bucket: often 8 to 12 litres (2 to 3 gallons).", options: [
+    { label: "6 to 12 hours", mode: "wet", pct: 5 }, { label: "12 to 24 hours", mode: "wet", pct: 3 },
+    { label: "1 to 3 days, dry", time: "1 to 3 days", mode: "dry", pct: 0.75 } ] },
+  { name: "Pork chops", liters: 1, water: "Enough to cover: about 1 litre (1 quart) for 4 chops.", options: [
+    { label: "1 to 2 hours", mode: "wet", pct: 5 }, { label: "4 to 6 hours", mode: "wet", pct: 3 },
+    { label: "Up to 1 day, dry", time: "1 to 24 hours", mode: "dry", pct: 1 } ] },
+  { name: "Pork roast", liters: 4, water: "Enough to cover: often 3 to 4 litres (about 1 gallon).", options: [
+    { label: "8 to 12 hours", mode: "wet", pct: 4 }, { label: "1 day", time: "about 24 hours", mode: "wet", pct: 3 },
+    { label: "1 to 2 days, dry", time: "1 to 2 days", mode: "dry", pct: 1 } ] },
+  { name: "Steak", options: [
+    { label: "1 hour to 2 days, dry", time: "1 hour to 2 days", mode: "dry", pct: 1 } ] }
+];
+var UNITS = { wet: [["l","litres"],["ml","ml"],["qt","quarts (US)"],["gal","gallons (US)"],["cup","cups (US)"]],
+              dry: [["kg","kg"],["g","g"],["lb","lb"],["oz","oz"]] };
+var food = FOODS[0], opt = FOODS[0].options[0];
+
+function pills(id, list, onPick, small) {
+  var box = document.getElementById(id);
+  box.innerHTML = "";
+  list.forEach(function (x, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = x.name || x.label; if (i === 0) b.className = "on";
+    if (small && small(x)) { var s = document.createElement("small"); s.textContent = small(x); b.appendChild(s); }
+    b.onclick = function () { box.querySelectorAll("button").forEach(function (y) { y.className = ""; }); b.className = "on"; onPick(x); };
+    box.appendChild(b);
+  });
+}
+function setMode(mode) {
+  var u = document.getElementById("unit"), keep = u.value;
+  u.innerHTML = UNITS[mode].map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join("");
+  if (UNITS[mode].some(function (x) { return x[0] === keep; })) u.value = keep;
+  document.getElementById("amount").value = mode === "wet" ? (u.value === "l" ? (food.liters || 2) : document.getElementById("amount").value) : (u.value === "kg" ? 1 : document.getElementById("amount").value);
+  document.getElementById("amountStep").textContent = mode === "wet" ? "How much water?" : "How much meat?";
+  document.getElementById("amountHint").textContent = mode === "wet" ? (food.water || "") : "Weigh the meat, or read the weight on the pack.";
+  document.getElementById("pctOf").textContent = mode === "wet" ? "water" : "meat";
+}
+function pickOption(o) {
+  opt = o;
+  document.getElementById("pct").value = o.pct;
+  setMode(o.mode); calc();
+}
+function pickFood(f) {
+  food = f;
+  pills("when", f.options, pickOption, function (o) { return (o.mode === "wet" ? "in salted water, " : "salt rubbed on, ") + o.pct + "%"; });
+  pickOption(f.options[0]);
+}
+function calc() {
+  var mode = opt.mode, pct = num("pct"), amount = num("amount"), unit = val("unit"), salt = val("salt");
+  document.getElementById("pctShow").textContent = pct;
+  var base = mode === "wet" ? amount * (WATER_TO_G[unit] || 0) : amount * (TO_G[unit] || 0);
+  var g = base * pct / 100, time = opt.time || opt.label;
+  var out = document.getElementById("out"), warn = document.getElementById("warn");
+  if (!g) { out.textContent = "Enter an amount to see the salt."; warn.textContent = ""; return; }
+  var amt = document.getElementById("amount").value + " " + document.getElementById("unit").selectedOptions[0].textContent;
+  var steps = mode === "wet"
+    ? ["Stir " + fmtG(g) + " of salt into " + amt + " of cold water until it dissolves.",
+       "Put the " + food.name.toLowerCase() + " in, fully covered, and keep in the fridge for " + time + "." +
+         (food.cooler ? " Too big for the fridge? In a cooler, add sealed ice packs and keep it below 4 °C (40 °F)." : ""),
+       "Take it out, pat it dry, and cook. Pour the brine away."]
+    : ["Sprinkle " + fmtG(g) + " of salt evenly all over the meat.",
+       "Leave it on a rack or plate in the fridge, uncovered, for " + time + ".",
+       "Cook it without rinsing: the salt has gone in."];
+  out.innerHTML = '<div class="big">' + fmtG(g) + ' of salt</div>' +
+    '<div>' + fmtSpoons(g, salt) + '</div>' +
+    '<small>' + (mode === "wet" ? "Wet brine " : "Dry brine ") + pct + '% of ' + fmtG(base) + (mode === "wet" ? " of water" : " of meat") + '</small>' +
+    '<ol>' + steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + '</ol>';
+  var w = "";
+  if (mode === "wet" && pct > 8) w = "Above 8% the meat turns salty quickly. Shorten the time a lot, or lower the strength.";
+  if (mode === "dry" && pct > 1.5) w = "Above 1.5% a dry brine usually tastes salty. Most cooks stay between 0.75 and 1%.";
+  warn.textContent = w;
+}
+document.addEventListener("DOMContentLoaded", function () {
+  pills("what", FOODS, pickFood);
+  live(["pct", "amount", "unit", "salt"], calc);
+  pickFood(FOODS[0]);
+});
+</script>
+</body>
+</html>
