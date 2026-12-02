@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freeze Dryer Batch Calculator: Trays, Time, Final Weight</title>
+<meta name="description" content="Free freeze dryer batch calculator for home machines: trays, water removed, final weight, usual time and settings, and a batch log on your phone.">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<header>
+  <div class="band"><a class="brand" href="../">Salt Ratio</a><span class="tag">Kitchen calculators by weight</span></div>
+  <nav class="tabs"><a href="../brine-calculator/"><b>Brine</b><span>chicken, turkey, pork</span></a><a href="../fermentation-salt/"><b>Fermentation</b><span>sauerkraut, kimchi, pickles</span></a><a href="../sausage-curing-salt/"><b>Curing</b><span>sausage, bacon, dried meat</span></a><a href="../freeze-dryer-calculator/" aria-current="page"><b>Freeze drying</b><span>trays, time, settings</span></a><a href="../dehydrating-calculator/"><b>Dehydrating</b><span>oven or dehydrator</span></a></nav>
+</header>
+<main>
+<h1>Freeze dryer calculator</h1>
+<p class="lead">Enter the food and how much you have. You get the trays you need, the water that comes out, what the batch will weigh at the end, and the usual time and settings. Free, no account.</p>
+
+<div class="calc">
+  <div class="step"><i>1</i>What are you freeze drying?</div>
+  <div id="what"></div>
+
+  <div class="step"><i>2</i><span id="amountStep">How much, before drying?</span></div>
+  <div class="pair">
+    <input id="amount" type="number" step="any" min="0" value="2" inputmode="decimal" aria-labelledby="amountStep">
+    <select id="unit" aria-label="Unit"><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option><option value="oz">oz</option></select>
+  </div>
+  <p class="hint">Weigh it after slicing or cooking, the way it goes on the trays. Not sure how much? Enter what you have: the result says how full your machine will be.</p>
+
+  <div class="step"><i>3</i>Your freeze dryer</div>
+  <div class="presets" id="machine"></div>
+  <p class="hint">Common home machine sizes (Harvest Right shown as an example). Another brand? Pick the one with the same number of trays.</p>
+
+  <div class="result" id="out" aria-live="polite"></div>
+  <div class="safety" id="safety"></div>
+  <div class="btns"><button class="btn" type="button" id="save">Save this batch to my log</button></div>
+  <p class="hint">Saves the date, food, weight, trays and expected weight on this phone. You add the hours it took in the log below.</p>
+
+  <div class="switch"><b>No freeze dryer?</b> Your oven or a food dehydrator can dry fruit, vegetables, herbs and jerky. It's not freeze drying: the food keeps for months, not years, and eggs, dairy and cooked meals are not for the oven. <a href="../dehydrating-calculator/">Dehydrating calculator</a></div>
+</div>
+
+<div class="health">
+  <b>Meat, eggs and dairy: read this first</b>
+  Freeze drying doesn't kill bacteria; it keeps them asleep until water comes back. Cook meat before it goes in: 160 °F (71 °C) for beef and pork, 165 °F (74 °C) for poultry, 145 °F (63 °C) for fish. Raw eggs can carry salmonella that survives freeze drying: use pasteurized eggs or cooked scrambled eggs. Use pasteurized milk only. Label anything that still needs cooking.
+</div>
+
+
+<h2 id="log-title">My batch log</h2>
+<p class="privacy">Your log stays on this device. Nothing is sent anywhere, and there is no account. To keep it safe, download a backup now and then: a browser can clear site data you have not opened for a while (Safari on iPhone does after about 7 days, unless you add this page to your Home Screen). Each batch can be edited or deleted. "Download as spreadsheet" gives a CSV file for Excel or Google Sheets. "Save a backup file" keeps a copy; open it on another phone with "Restore a backup" (this replaces the log there).</p>
+<ul class="log" id="log"></ul>
+<div class="btns">
+  <button class="btn ghost" type="button" id="csv">Download as spreadsheet</button>
+  <button class="btn ghost" type="button" id="backup">Save a backup file</button>
+  <button class="btn ghost" type="button" id="restoreBtn">Restore a backup</button>
+  <input type="file" id="restore" accept=".json,application/json" hidden>
+</div>
+
+<h2>How the freeze dryer calculator works</h2>
+<p><b>Trays:</b> the makers give a fresh weight per batch, not per tray. We divide the middle of that range by the number of trays: about 2.5 lb (1.1 kg) per tray on a medium machine. Fill each tray in one layer, no higher than the rim. Overloading makes the batch longer.</p>
+<p><b>Water removed:</b> each food has its own water content (from the US Department of Agriculture food tables). A freeze dryer takes out up to 98% of it. Strawberries are about 91% water, so 1 kg of strawberries comes out at about 110 g.</p>
+<p><b>Time:</b> most foods take 13 to 35 hours; candy about 2 to 3 hours. Thick pieces, sugary fruit, whole berries with their skin, and a warm room all make it longer. Freezing the trays in your freezer for 48 hours before you load them shortens the cycle.</p>
+<p><b>Power:</b> a small or medium machine draws about 1,000 to 1,200 watts on average, a large about 1,500 and an extra large about 1,700. The kWh shown is that average multiplied by the hours, so it is a rough guide.</p>
+
+<h2>Usual settings</h2>
+<table>
+  <tr><th>Food</th><th>Dry temperature</th><th>Extra dry time</th></tr>
+  <tr><td>Most foods</td><td>125 °F (52 °C), the standard setting</td><td>2 hours, preset</td></tr>
+  <tr><td>Candy</td><td>135 to 150 °F (57 to 66 °C)</td><td>2 to 3 hours is usually enough</td></tr>
+  <tr><td>Sugary or salty foods</td><td>Standard</td><td>Add extra dry time if not dry</td></tr>
+</table>
+<p class="note">Extra dry time: hours the machine keeps drying after it thinks it is done. Settings named as in the Harvest Right owner's manual. Other brands use their own names; the idea is the same. Raising the dry temperature can scorch some foods.</p>
+
+<h2>Is it dry?</h2>
+<p>Break the thickest piece: it should be dry and crisp all the way through, with no cold or chewy spot in the middle. If in doubt, add extra dry time. Pack it right away: cold freeze-dried food soon takes up moisture from the air.</p>
+
+<h2>Storing it</h2>
+<p>Use thick Mylar bags (5 to 7 mil, sold for food storage, no clear window) or jars, with an oxygen absorber (a small packet sold with Mylar bags), sealed as soon as the batch is out. Makers mention up to 25 years in the best case; food safety specialists at Utah State University advise using home freeze-dried food within 5 to 10 years. Foods with a lot of fat keep less well and go rancid sooner.</p>
+
+<h2>Questions</h2>
+<p><b>What does not freeze dry?</b> Pure fat and pure sugar: butter, oil, honey, jam, plain chocolate. A freeze dryer removes water, not fat.</p>
+<p><b>Can I freeze dry without a machine?</b> In a freezer or with dry ice: we don't give a method for it. None of the food safety sources we read (US university extension services and the National Center for Home Food Preservation) has tested it, and a freezer alone leaves the food frozen, not dry and safe on a shelf. Never seal dry ice in an airtight container: the gas can burst it. A low oven or a dehydrator is the tested way to dry food at home.</p>
+</main>
+<footer>Results are a guide for home use; machines and rooms vary. <a href="../">More kitchen calculators</a></footer>
+
+<script src="../units.js?v=5"></script>
+<script>
+// Sources read 02.12.2026: recherche/t7-sources-lyophilisation.md (USDA water content, Harvest Right specs and manual, USU Extension).
+// water: % water by weight. hours: usual cycle. care: safety note key. tip: one line for the result.
+var FOODS = [
+  { group: "Fruit", items: [
+    { name: "Strawberries", water: 91, hours: [13, 35], long: true, tip: "Slice them evenly: the thinner the slice, the faster it dries. Sugary fruit sits at the long end." },
+    { name: "Bananas", water: 75, hours: [13, 35], tip: "Slice evenly; thin slices dry faster." },
+    { name: "Apples", water: 87, hours: [13, 35], tip: "Thin slices dry faster than chunks." },
+    { name: "Blueberries", water: 84, hours: [13, 35], long: true, tip: "Cut or pierce each berry: water cannot get out through the skin." },
+    { name: "Peaches", water: 89, hours: [13, 35], long: true, tip: "Slice thin. Juicy, sugary fruit sits at the long end." },
+    { name: "Raspberries", water: 86, hours: [13, 35], tip: "Whole is fine; one layer only." } ] },
+  { group: "Vegetables", items: [
+    { name: "Sweet corn", water: 76, hours: [13, 35], tip: "Blanched or cooked kernels, one layer." },
+    { name: "Peas", water: 79, hours: [13, 35], tip: "Blanched or cooked, one layer." },
+    { name: "Green beans", water: 90, hours: [13, 35], tip: "Cut in short pieces, blanched." },
+    { name: "Cooked potatoes", water: 77, hours: [13, 35], tip: "Cooked cubes or mash spread flat." } ] },
+  { group: "Meals and meat", items: [
+    { name: "Cooked ground beef", water: 56, hours: [13, 35], care: "meat", tip: "Drain and pat off the fat first: fat does not freeze dry." },
+    { name: "Cooked chicken", water: 65, hours: [13, 35], care: "meat", tip: "Small pieces or shredded." },
+    { name: "Cooked rice", water: 68, hours: [13, 35], tip: "Spread loosely." },
+    { name: "Cooked pasta", water: 66, hours: [13, 35], tip: "Small shapes work best." },
+    { name: "Soup or stew", water: 82, hours: [13, 35], care: "meat", tip: "Pour no higher than the tray rim. Skim off fat." } ] },
+  { group: "Eggs and dairy", items: [
+    { name: "Eggs (pasteurized or cooked)", water: 75, hours: [13, 35], care: "egg", tip: "Pour into the trays and freeze them flat before loading." },
+    { name: "Yogurt", water: 88, hours: [13, 35], care: "dairy", tip: "Spread flat, or pipe drops for snacks." },
+    { name: "Milk", water: 88, hours: [13, 35], care: "dairy", tip: "Freeze in the trays first, then load." },
+    { name: "Cheddar cheese", water: 37, hours: [13, 35], care: "dairy", tip: "Shred or cube small. Very fatty cheese dries less well." } ] },
+  { group: "Treats", items: [
+    { name: "Candy", water: 1, hours: [2, 3], candy: true, tip: "Leave space: candy puffs up." } ] }
+];
+// Fresh weight per batch (lb) and trays, from the maker's spec pages; per tray = middle of the range / trays.
+var MACHINES = [
+  { name: "Small", trays: 4, lb: [6, 10], watts: [990, 1210] },
+  { name: "Medium", trays: 5, lb: [10, 15], watts: [990, 1210] },
+  { name: "Large", trays: 6, lb: [18, 27], watts: [1500, 1500] },
+  { name: "X-Large", trays: 7, lb: [40, 50], watts: [1700, 1700] }
+];
+var CARE = {
+  meat: "Meat: cook it first (160 °F, 71 °C; poultry 165 °F, 74 °C). Freeze drying does not kill bacteria.",
+  egg: "Eggs: use pasteurized eggs or cooked scrambled eggs. Raw eggs can carry salmonella that survives freeze drying.",
+  dairy: "Dairy: pasteurized only. Raw milk can carry bacteria that survive freeze drying."
+};
+var REMOVED = 0.98, KEY = "saltratio-freeze-log-v1";
+var food = FOODS[0].items[0], machine = MACHINES[1], lastBatch = null;
+
+function lbOf(g) { return g / 453.592; }
+function both(g) {
+  var metric = fmtG(g), lb = lbOf(g);
+  var imp = lb >= 1 ? lb.toFixed(1).replace(/\.0$/, "") + " lb" : Math.round(g / 28.3495 * 10) / 10 + " oz";
+  return val("unit") === "lb" || val("unit") === "oz" ? imp + " (" + metric + ")" : metric + " (" + imp + ")";
+}
+function buildFoods() {
+  var box = document.getElementById("what");
+  FOODS.forEach(function (grp, gi) {
+    var h = document.createElement("div"); h.className = "group"; h.textContent = grp.group; box.appendChild(h);
+    var row = document.createElement("div"); row.className = "presets"; box.appendChild(row);
+    grp.items.forEach(function (f, i) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = f.name;
+      if (gi === 0 && i === 0) b.className = "on";
+      b.onclick = function () { box.querySelectorAll("button").forEach(function (y) { y.className = ""; }); b.className = "on"; food = f; calc(); };
+      row.appendChild(b);
+    });
+  });
+}
+function buildMachines() {
+  var box = document.getElementById("machine");
+  MACHINES.forEach(function (m) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = m.name;
+    var s = document.createElement("small"); s.textContent = m.trays + " trays, " + m.lb[0] + " to " + m.lb[1] + " lb"; b.appendChild(s);
+    if (m === machine) b.className = "on";
+    b.onclick = function () { box.querySelectorAll("button").forEach(function (y) { y.className = ""; }); b.className = "on"; machine = m; calc(); };
+    box.appendChild(b);
+  });
+}
+function calc() {
+  var g = num("amount") * (TO_G[val("unit")] || 0);
+  var out = document.getElementById("out"), safety = document.getElementById("safety");
+  safety.textContent = food.care ? CARE[food.care] : "";
+  if (!g) { out.textContent = "Enter a weight to see your batch."; lastBatch = null; return; }
+  var perTray = (machine.lb[0] + machine.lb[1]) / 2 / machine.trays * 453.592;
+  var trays = Math.max(1, Math.ceil(g / perTray - 0.05));
+  var batches = Math.ceil(trays / machine.trays);
+  var water = g * food.water / 100 * REMOVED, dry = g - water;
+  var h = food.hours, temp = food.candy ? "135 to 150 °F (57 to 66 °C)" : "125 °F (52 °C), the standard setting";
+  var kwh = [machine.watts[0] * h[0] / 1000, machine.watts[1] * h[1] / 1000];
+  var m = machine.name.toLowerCase();
+  var big = batches > 1 ? batches + " batches" : trays + (trays > 1 ? " trays" : " tray");
+  var full = (machine.lb[0] + machine.lb[1]) / 2 * 453.592;
+  var ctx = batches > 1 ? trays + " trays, " + machine.trays + " per batch on a " + m + " machine. A full " + m + " machine takes about " + both(full) + " of fresh food. "
+                        : "of the " + machine.trays + " on your " + m + " machine. A full one takes about " + both(full) + " of fresh food. ";
+  out.innerHTML = '<div class="big">' + big + '</div>' +
+    '<small>' + ctx + 'About ' + both(g / trays) + ' on each tray, one layer, no higher than the rim.</small>' +
+    '<div class="facts">' +
+      '<div>Water removed<b>' + both(water) + '</b></div>' +
+      '<div>Weight at the end<b>' + both(dry) + '</b></div>' +
+      '<div>Usual time<b>' + h[0] + ' to ' + h[1] + ' hours</b>' + (food.long ? 'Plan for the long end: sugary fruit' : (food.candy ? 'per batch' : 'per batch, longer in a warm room')) + '</div>' +
+      '<div>Power, rough<b>' + Math.round(kwh[0]) + ' to ' + Math.round(kwh[1]) + ' kWh</b>per batch</div>' +
+    '</div>' +
+    '<ol>' +
+      '<li>' + food.tip + '</li>' +
+      (food.candy ? '<li>Set the dry temperature to ' + temp + '.</li>'
+                  : '<li>If you can, freeze the loaded trays for 48 hours first. Then start the machine with the dry temperature at ' + temp + ', and 2 hours of extra dry time.</li>') +
+      '<li>When it ends, break the thickest piece. Dry and crisp all through? Pack it at once in Mylar or a jar with an oxygen absorber. Not quite? Add extra dry time.</li>' +
+    '</ol>';
+  lastBatch = { food: food.name, input: both(g), trays: trays, machine: machine.name, expected: both(dry), hours: "", notes: "" };
+}
+
+// Batch log, kept in this browser only.
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+function store(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function drawLog() {
+  var list = load(), ul = document.getElementById("log");
+  if (!list.length) { ul.innerHTML = '<li>No batch saved yet. Work out a batch above, then tap "Save this batch to my log".</li>'; return; }
+  ul.innerHTML = list.map(function (b, i) {
+    return '<li><div class="top"><span>' + esc(b.date) + ' · ' + esc(b.food) + '</span><span>' + esc(b.trays) + ' trays, ' + esc(b.machine) + '</span></div>' +
+      '<div>In: ' + esc(b.input) + ' · expected out: ' + esc(b.expected) + '</div>' +
+      '<div class="row"><label for="h' + i + '">Hours it took</label><input id="h' + i + '" data-i="' + i + '" data-k="hours" inputmode="decimal" value="' + esc(b.hours || "") + '"></div>' +
+      '<div class="row"><label for="n' + i + '">Notes (settings, result)</label><input id="n' + i + '" data-i="' + i + '" data-k="notes" value="' + esc(b.notes || "") + '"></div>' +
+      '<button type="button" data-del="' + i + '">Delete this batch</button></li>';
+  }).join("");
+}
+function download(name, text, type) {
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: type }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+document.addEventListener("DOMContentLoaded", function () {
+  buildFoods(); buildMachines();
+  if ((navigator.language || "") === "en-US") { document.getElementById("unit").value = "lb"; document.getElementById("amount").value = 4; }
+  live(["amount", "unit"], calc);
+  drawLog();
+  document.getElementById("save").onclick = function () {
+    if (!lastBatch) return;
+    var list = load(), d = new Date();
+    list.unshift(Object.assign({ date: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") }, lastBatch));
+    if (!store(list)) { alert("This browser does not let the page save. Try another browser, or leave private mode."); return; }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    drawLog(); document.getElementById("log-title").scrollIntoView({ behavior: "smooth" });
+  };
+  document.getElementById("log").addEventListener("change", function (e) {
+    var t = e.target; if (!t.dataset.k) return;
+    var list = load(); list[t.dataset.i][t.dataset.k] = t.value; store(list);
+  });
+  document.getElementById("log").addEventListener("click", function (e) {
+    var i = e.target.dataset.del; if (i === undefined) return;
+    if (!confirm("Delete this batch from your log?")) return;
+    var list = load(); list.splice(+i, 1); store(list); drawLog();
+  });
+  document.getElementById("csv").onclick = function () {
+    var cols = ["date", "food", "input", "trays", "machine", "expected", "hours", "notes"];
+    var rows = [cols.join(",")].concat(load().map(function (b) { return cols.map(function (c) { return '"' + String(b[c] || "").replace(/"/g, '""') + '"'; }).join(","); }));
+    download("freeze-dryer-log.csv", rows.join("\n"), "text/csv");
+  };
+  document.getElementById("backup").onclick = function () { download("freeze-dryer-log-backup.json", JSON.stringify(load(), null, 1), "application/json"); };
+  document.getElementById("restoreBtn").onclick = function () { document.getElementById("restore").click(); };
+  document.getElementById("restore").onchange = function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    f.text().then(function (t) {
+      try { var list = JSON.parse(t); if (!Array.isArray(list)) throw 0; list = list.filter(function (x) { return x && typeof x === "object"; }); var cur = load(); if (cur.length && !confirm("Replace the " + cur.length + " batches on this phone with the " + list.length + " in this file?")) return; store(list); drawLog(); alert(list.length + " batches restored."); }
+      catch (x) { alert("This file is not a backup from this page."); }
+    });
+  };
+});
+</script>
+</body>
+</html>
