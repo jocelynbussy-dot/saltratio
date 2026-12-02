@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermentation Salt Calculator: Sauerkraut, Kimchi, Pickle Brine</title>
+<meta name="description" content="How much salt to ferment vegetables? Free calculator for sauerkraut, kimchi, pickles and hot sauce mash, by weight, with brine and equilibrium methods.">
+<link rel="stylesheet" href="../style.css?v=3">
+</head>
+<body>
+<header>
+  <div class="band"><a class="brand" href="../">Salt Ratio</a><span class="tag">Salt calculators by weight</span></div>
+  <nav class="tabs"><a href="../brine-calculator/"><b>Brine</b><span>chicken, turkey, pork</span></a><a href="../fermentation-salt/" aria-current="page"><b>Fermentation</b><span>sauerkraut, kimchi, pickles</span></a><a href="../sausage-curing-salt/"><b>Curing</b><span>sausage, bacon, dried meat</span></a></nav>
+</header>
+<main>
+<h1>Fermentation salt calculator</h1>
+<p class="lead">Salt is what keeps a ferment safe and crunchy. Enter your vegetables (and water, for a brine) and get the salt by weight.</p>
+
+<div class="calc">
+  <label>What are you fermenting?</label>
+  <div class="presets" id="what">
+    <button data-mode="dry" data-pct="2" class="on">Sauerkraut</button>
+    <button data-mode="dry" data-pct="2.5">Kimchi (dry salted cabbage)</button>
+    <button data-mode="dry" data-pct="3">Hot sauce pepper mash</button>
+    <button data-mode="brine" data-pct="3.5">Cucumber pickles</button>
+    <button data-mode="brine" data-pct="3">Carrots, beans, mixed vegetables</button>
+    <button data-mode="eq" data-pct="2.5">Any vegetable, equilibrium</button>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="mode">Method</label>
+      <select id="mode">
+        <option value="dry">Salt mixed into the vegetables</option>
+        <option value="brine">Brine: % of the water</option>
+        <option value="eq">Equilibrium: % of vegetables + water</option>
+      </select>
+    </div>
+    <div>
+      <label for="pct">Salt (%)</label>
+      <input id="pct" type="number" step="0.1" min="0" value="2" inputmode="decimal">
+    </div>
+  </div>
+
+  <div id="vegBox">
+    <label for="veg">Vegetables (weighed after trimming)</label>
+    <div class="pair">
+      <input id="veg" type="number" step="any" min="0" value="1" inputmode="decimal">
+      <select id="vegU"><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option><option value="oz">oz</option></select>
+    </div>
+  </div>
+  <div id="waterBox">
+    <label for="water">Water</label>
+    <div class="pair">
+      <input id="water" type="number" step="any" min="0" value="1" inputmode="decimal">
+      <select id="waterU"><option value="l">litres</option><option value="ml">ml</option><option value="qt">quarts (US)</option><option value="cup">cups (US)</option></select>
+    </div>
+  </div>
+
+  <label for="salt">Salt you have</label>
+  <select id="salt"></select>
+
+  <div class="result" id="out"></div>
+  <div class="warn" id="warn"></div>
+</div>
+
+<div class="health">
+  <b>Worried about salt?</b>
+  Salt is what lets the lactic bacteria win over the ones that spoil food: without enough of it, a ferment can go soft or bad. At 2%, sauerkraut carries about 2 g of salt per 100 g, and a side portion is often half that. If you watch your salt, a quick rinse of sauerkraut before serving removes part of it, and a ferment works well as a seasoning next to unsalted food.
+</div>
+
+<h2>Which method?</h2>
+<p><b>Salt mixed into the vegetables</b> is for shredded or chopped vegetables that make their own juice: sauerkraut, kimchi, pepper mash. Weigh the vegetables, add 2 to 2.5% salt, massage, pack tight. The juice that comes out becomes the brine.</p>
+<p><b>Brine</b> is for whole or chunky vegetables that need water to stay covered: cucumbers, carrots, green beans. The salt is a percentage of the water: 2.5 to 3.5% for most vegetables, up to 5% for cucumbers and warm kitchens.</p>
+<p><b>Equilibrium</b> counts the vegetables and the water together. Once the salt has spread evenly, everything in the jar ends up at the same strength, so the taste is easier to predict. Most people use 2 to 3%.</p>
+
+<h2>Typical salt levels</h2>
+<table>
+  <tr><th>Ferment</th><th>Salt</th></tr>
+  <tr><td>Sauerkraut</td><td>2 to 2.5% of cabbage weight</td></tr>
+  <tr><td>Kimchi</td><td>2 to 3% of cabbage weight</td></tr>
+  <tr><td>Hot sauce mash</td><td>2 to 3.5% of pepper weight</td></tr>
+  <tr><td>Cucumber pickles</td><td>3.5 to 5% brine</td></tr>
+  <tr><td>Other vegetables in brine</td><td>2.5 to 3.5% brine</td></tr>
+</table>
+
+<h2>Questions</h2>
+<p><b>Which salt is best?</b> Any salt with no additives works. Many fermenters avoid salts with anti-caking agents because they can cloud the brine. Iodized salt is a common worry, but the evidence that it stops fermentation is weak.</p>
+<p><b>Too little salt?</b> Below about 1.5%, soft and slimy ferments get more likely. Stay in the ranges above.</p>
+<p><b>White film on top?</b> Often kahm yeast, flat and white, harmless but off-tasting: skim it. Fuzzy, coloured spots are mould: throw the batch away.</p>
+</main>
+<footer>Results are a guide for home fermentation. Weigh your salt for best results. <a href="../">More salt calculators</a></footer>
+
+<script src="../units.js?v=3"></script>
+<script>
+function show() {
+  var m = val("mode");
+  document.getElementById("vegBox").style.display = m === "brine" ? "none" : "";
+  document.getElementById("waterBox").style.display = m === "dry" ? "none" : "";
+}
+function calc() {
+  show();
+  var m = val("mode"), pct = num("pct"), salt = val("salt");
+  var veg = num("veg") * TO_G[val("vegU")], water = num("water") * WATER_TO_G[val("waterU")];
+  var base = m === "dry" ? veg : m === "brine" ? water : veg + water;
+  var g = base * pct / 100;
+  var out = document.getElementById("out"), warn = document.getElementById("warn");
+  if (!g) { out.innerHTML = "Enter an amount to see the salt."; warn.textContent = ""; return; }
+  var what = m === "dry" ? " of vegetables" : m === "brine" ? " of water" : " of vegetables and water together";
+  var steps = m === "dry"
+    ? ["Shred or chop the vegetables and weigh them.", "Mix in " + fmtG(g) + " of salt and massage until juice comes out.",
+       "Pack tightly into a clean jar, pressing until the juice covers the vegetables. Leave at room temperature, away from sun. Taste after 1 to 2 weeks and move it to the fridge when you like it."]
+    : ["Stir " + fmtG(g) + " of salt into the water until it dissolves.", "Pack the vegetables into a clean jar and pour the brine over them.",
+       "Keep them under the brine (a weight helps). Leave at room temperature, away from sun. Taste after 1 to 2 weeks and move them to the fridge when you like them."];
+  out.innerHTML = '<div class="big">' + fmtG(g) + ' of salt</div><div>' + fmtSpoons(g, salt) + '</div>' +
+    '<small>' + pct + '% of ' + fmtG(base) + what + '</small>' +
+    '<ol>' + steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + '</ol>';
+  var w = "";
+  if (pct < 1.5) w = "Below 1.5% salt, soft or spoiled ferments are more likely.";
+  if (m === "dry" && pct > 3.5) w = "Above 3.5% mixed into the vegetables, the ferment gets slow and very salty.";
+  if (m !== "dry" && pct > 6) w = "Above 6% brine, fermentation slows a lot. That is closer to a salt cure than a ferment.";
+  warn.textContent = w;
+}
+document.addEventListener("DOMContentLoaded", function () {
+  presets("what", function (d) { document.getElementById("mode").value = d.mode; document.getElementById("pct").value = d.pct; calc(); });
+  live(["mode", "pct", "veg", "vegU", "water", "waterU", "salt"], calc);
+});
+</script>
+</body>
+</html>
