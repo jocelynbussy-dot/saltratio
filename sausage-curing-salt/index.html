@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curing Salt Calculator: Sausage, Bacon, Dried Meat (Cure #1, Cure #2, Nitrite Salt)</title>
+<meta name="description" content="How much salt and curing salt for sausage, bacon or dried beef? Enter the meat weight and get salt and Cure #1, Cure #2 or nitrite curing salt in grams, with the steps and the nitrite level.">
+<link rel="stylesheet" href="../style.css?v=3">
+</head>
+<body>
+<header>
+  <div class="band"><a class="brand" href="../">Salt Ratio</a><span class="tag">Salt calculators by weight</span></div>
+  <nav class="tabs"><a href="../brine-calculator/"><b>Brine</b><span>chicken, turkey, pork</span></a><a href="../fermentation-salt/"><b>Fermentation</b><span>sauerkraut, kimchi, pickles</span></a><a href="../sausage-curing-salt/" aria-current="page"><b>Curing</b><span>sausage, bacon, dried meat</span></a></nav>
+</header>
+<main>
+<h1>Curing salt calculator: sausage, bacon, dried meat</h1>
+<p class="lead">Pick what you make, enter the weight of meat (and fat), and get the salt and curing salt in grams, with the steps. Curing salt is measured, never guessed.</p>
+
+<div class="calc">
+  <div class="step"><i>1</i>What are you making?</div>
+  <div class="presets" id="what">
+    <button data-salt="1.6" data-cure="none" data-kind="fresh" class="on">Fresh sausage<small>cooked within 2 days</small></button>
+    <button data-salt="1.8" data-cure="c1" data-kind="smoked">Smoked or cooked sausage<small>hot dogs, kielbasa, frankfurters</small></button>
+    <button data-salt="2.8" data-cure="c2" data-kind="salami">Dry-cured salami<small>fermented and dried</small></button>
+    <button data-salt="2.25" data-cure="c1" data-kind="bacon">Bacon<small>pork belly, dry cure</small></button>
+    <button data-salt="2.75" data-cure="c2" data-kind="whole">Dried whole meat<small>bresaola, Swiss dried beef, coppa</small></button>
+  </div>
+
+  <div class="step"><i>2</i><label for="meat" style="display:inline;margin:0">Meat and fat, together</label></div>
+  <div class="pair">
+    <input id="meat" type="number" step="any" min="0" value="2" inputmode="decimal">
+    <select id="meatU"><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option><option value="oz">oz</option></select>
+  </div>
+
+  <div class="row">
+    <div>
+      <label for="pct">Total salt (% of meat)</label>
+      <input id="pct" type="number" step="0.1" min="0" value="1.6" inputmode="decimal">
+    </div>
+    <div>
+      <label for="cure">Curing salt</label>
+      <select id="cure">
+        <option value="none">None</option>
+        <option value="c1">Cure #1 / Prague Powder #1 (6.25% nitrite)</option>
+        <option value="c2">Cure #2 / Prague Powder #2 (nitrite + nitrate)</option>
+        <option value="eu">Nitrite curing salt (used as all the salt)</option>
+      </select>
+    </div>
+  </div>
+  <div id="euBox">
+    <label for="nit">Nitrite in your curing salt (%, see the package)</label>
+    <input id="nit" type="number" step="0.05" min="0" value="0.6" inputmode="decimal">
+  </div>
+
+  <div class="result" id="out"></div>
+  <div class="warn" id="warn"></div>
+</div>
+
+<h2>How it works</h2>
+<p><b>Salt</b> is a percentage of the meat and fat weight. Fresh sausage is usually seasoned at 1.5 to 1.8%, cooked and smoked sausage at 1.8 to 2.2%, and dry-cured salami at 2.5 to 3%, because the salt helps keep it safe while it dries.</p>
+<p><b>Cure #1</b> (also called Prague Powder #1 or pink curing salt) is salt with 6.25% sodium nitrite. The usual rate is 2.5 g per kg of meat (0.25%), about 1 level teaspoon per 5 lb. It is for sausages that are smoked, cooked or kept a few days.</p>
+<p><b>Cure #2</b> adds sodium nitrate, which breaks down slowly over weeks. It is for long dry-cured products like salami. Same rate: 2.5 g per kg. The nitrate it contains is not counted in the nitrite level shown.</p>
+<p><b>Not interchangeable:</b> Morton Tender Quick and similar mixes have far less nitrite than Cure #1 and are used at a much higher rate. Do not use this calculator for them; follow the package.</p>
+<p><b>Nitrite curing salt</b>, sold in Europe as "Nitritpökelsalz" or "sel nitrité", is salt with a small amount of nitrite, usually 0.4 to 0.6%. It replaces all the plain salt in the recipe, so the calculator shows only one amount.</p>
+
+<h2>Dried whole meat</h2>
+<p>Whole pieces such as bresaola, Swiss dried beef (Bündnerfleisch) or coppa use the same idea as salami: salt around 2.5 to 3% of the meat weight, plus Cure #2 or nitrite curing salt, rubbed on and left in a sealed bag in the fridge until it has spread through the piece. Drying then needs a cool, humid place you can control. It is the most demanding of these projects: start from a tested recipe.</p>
+
+<div class="health">
+  <b>Worried about salt?</b>
+  Cured meats are salty foods by design: the salt is what keeps them safe while they hang. They are meant to be eaten in thin slices and small portions, the way they always have been.
+</div>
+
+<h2>Safety</h2>
+<p>Curing salt is toxic in large amounts. Weigh it on a scale that reads to 0.1 g, never by spoon alone, keep it away from children, and store it apart from table salt (that is why it is dyed pink). Follow a tested recipe for dry-cured products: drying times, temperature and humidity matter as much as the salt.</p>
+</main>
+<footer>Results are a guide for home sausage making and do not replace a tested recipe. <a href="../">More salt calculators</a></footer>
+
+<script src="../units.js?v=3"></script>
+<script>
+var CURE_RATE = 0.0025;   // 2.5 g per kg of meat, the standard rate for Cure #1 and Cure #2
+var CURE_NITRITE = 0.0625; // 6.25% sodium nitrite in Cure #1 and Cure #2
+var kind = "fresh";
+var STEPS = {
+  fresh: ["Grind the meat and fat very cold.", "Mix in the salt (and your spices) until the meat turns sticky.", "Stuff, keep in the fridge and cook within 2 days, or freeze. Cook to 71 °C (160 °F) inside, 74 °C (165 °F) for poultry sausage."],
+  smoked: ["Grind the meat and fat very cold.", "Mix the cure and the salt into the meat until it turns sticky.", "Stuff, then smoke or cook until 71 °C (160 °F) inside, 74 °C (165 °F) for poultry sausage."],
+  salami: ["Mix the cure and the salt into the cold meat, with a starter culture.", "Stuff and ferment until the pH is 5.3 or below (check with a pH meter), then dry at about 12 to 15 °C and 70 to 80% humidity.", "It is ready when it has lost 30 to 35% of its weight. Follow a tested recipe for times and temperatures."],
+  bacon: ["Rub the cure and the salt (and sugar if you like) all over the belly.", "Seal it in a bag and keep it in the fridge 7 to 10 days, turning it every day.", "Rinse, dry, then smoke or roast it. Cook bacon before eating."],
+  whole: ["Rub the cure and the salt all over the piece.", "Seal it in a bag in the fridge and turn it every day or two, often 2 to 3 weeks depending on thickness.", "Rinse, dry, then hang at about 12 to 15 °C and 70 to 80% humidity until it has lost 30 to 40% of its weight."]
+};
+function calc() {
+  var meat = num("meat") * TO_G[val("meatU")], pct = num("pct"), cure = val("cure");
+  document.getElementById("euBox").style.display = cure === "eu" ? "" : "none";
+  var out = document.getElementById("out"), warn = document.getElementById("warn");
+  if (!meat || !pct) { out.innerHTML = "Enter the meat weight and the salt % to see the amounts."; warn.textContent = ""; return; }
+  var total = meat * pct / 100, html = "", ppm = 0, w = [];
+  if ((kind === "salami" || kind === "whole" || kind === "bacon" || kind === "smoked") && cure === "none") w.push("This product normally needs curing salt for safety.");
+  if (cure === "c1" || cure === "c2") {
+    var c = meat * CURE_RATE, plain = Math.max(total - c, 0);
+    if (total < c) w.push("The total salt is lower than the cure alone. Raise the salt %.");
+    ppm = c * CURE_NITRITE / meat * 1e6;
+    html = '<div class="big">' + fmtG(c) + ' of ' + (cure === "c1" ? "Cure #1" : "Cure #2") + '</div>' +
+           '<div>plus ' + fmtG(plain) + ' of plain salt</div>' +
+           '<small>Total salt ' + pct + '% of ' + fmtG(meat) + '. The cure is mostly salt, so it counts in the total. Nitrite: about ' + Math.round(ppm) + ' ppm.</small>';
+    if (cure === "c2" && pct < 2.5) w.push("Dry-cured products are usually salted at 2.5 to 3%.");
+    if ((kind === "salami" || kind === "whole") && cure === "c1") w.push("For products that dry for weeks, Cure #2 is the usual choice.");
+  } else if (cure === "eu") {
+    var nit = num("nit");
+    ppm = total * nit / 100 / meat * 1e6;
+    html = '<div class="big">' + fmtG(total) + ' of nitrite curing salt</div><div>no plain salt</div>' +
+           '<small>' + pct + '% of ' + fmtG(meat) + '. Nitrite: about ' + Math.round(ppm) + ' ppm.</small>';
+    if (!nit) w.push("Enter the nitrite % printed on your curing salt package.");
+    if (nit > 1) w.push("Nitrite curing salts usually contain less than 1% nitrite. Check the package: you may have Cure #1, which is far stronger.");
+  } else {
+    html = '<div class="big">' + fmtG(total) + ' of salt</div><small>' + pct + '% of ' + fmtG(meat) + ', no curing salt.</small>';
+  }
+  var cap = cure === "eu" ? 120 : 160;
+  if (ppm > cap) w.push(cure === "eu" ? "This adds more than 120 mg of nitrite per kg, the general EU limit since October 2025 (a few traditional products allow 150). Check the rules where you live, or replace part of the curing salt with plain salt." : "This gives more nitrite than the usual 156 ppm for sausages. Check the amounts.");
+  if (pct > 3.5) w.push("Above 3.5% salt, most sausages taste far too salty.");
+  if (STEPS[kind]) html += "<ol>" + STEPS[kind].map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>";
+  out.innerHTML = html;
+  warn.textContent = w.join(" ");
+}
+presets("what", function (d) { kind = d.kind; document.getElementById("pct").value = d.salt; document.getElementById("cure").value = d.cure; calc(); });
+live(["meat", "meatU", "pct", "cure", "nit"], calc);
+</script>
+</body>
+</html>
