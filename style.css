@@ -76,3 +76,30 @@ input,select,.presets button{border-color:var(--edge)}
 .cards a:hover{border-color:var(--accent)}
 @media (max-width:400px){.tabs a b{font-size:15px}.tabs a{padding:8px 7px}}
 @media (max-width:520px){.result .facts{grid-template-columns:1fr}}
+/* 03.12.2026: the "What are you making?" door on the home page, its drawings, and the kept-settings line */
+:root{--il-line:#2b3a42;--il-glass:#e6f0f1;--il-brine:#bfe0e6;--il-lid:#0f5d6b;--il-green:#7fb069;--il-green2:#5f9450;--il-red:#d9534f;--il-roast:#c8823e;--il-meat:#d97a72;--il-fat:#f7e9d7;--il-dark:#8a3f22;--il-silver:#cfd6d9}
+@media (prefers-color-scheme:dark){:root{--il-line:#c9d4d8;--il-glass:#24363d;--il-brine:#2d5964;--il-lid:#4fb6c6;--il-green:#78a862;--il-green2:#5d8d4c;--il-red:#e0675f;--il-roast:#c98845;--il-meat:#d5837b;--il-fat:#efdcc5;--il-dark:#a85a36;--il-silver:#56656b}}
+.door{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px}
+.door a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;padding:12px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;text-align:center;box-shadow:0 2px 8px rgba(20,33,42,.05)}
+.door a:hover{border-color:var(--accent)}
+.door b{font-size:16px;line-height:1.25}
+.door svg{width:54px;height:54px}
+@media (max-width:560px){.door{grid-template-columns:repeat(3,1fr);gap:8px}.door a{min-height:104px;padding:10px 4px}.door b{font-size:15px}.door svg{width:46px;height:46px}}
+.il *{stroke-linecap:round;stroke-linejoin:round}
+.il .glass{fill:var(--il-glass)}.il .edge{fill:none;stroke:var(--il-line);stroke-width:2}.il .lid{fill:var(--il-lid)}
+.il .green{fill:var(--il-green)}.il .green2{fill:var(--il-green2)}.il .red{fill:var(--il-red)}.il .brine{fill:var(--il-brine)}
+.il .shred{fill:none;stroke:var(--il-fat);stroke-width:1.6}.il .leaf{fill:none;stroke:var(--il-green);stroke-width:2.4}
+.il .stem{fill:none;stroke:var(--il-green2);stroke-width:3}.il .shine{fill:none;stroke:var(--il-fat);stroke-width:1.8;opacity:.75}
+.il .plate{fill:none;stroke:var(--il-line);stroke-width:2}.il .roast{fill:var(--il-roast)}.il .bone{fill:none;stroke:var(--il-fat);stroke-width:4}.il .fat{fill:var(--il-fat)}
+.il .meat{fill:none;stroke:var(--il-meat);stroke-width:11}.il .fatline{fill:none;stroke:var(--il-fat);stroke-width:2.6}
+.il .boneo{fill:none;stroke:var(--il-line);stroke-width:5.6}.il .knob{fill:var(--il-fat);stroke:var(--il-line);stroke-width:1.4}.il .tie{fill:var(--il-line)}
+.il .rind{fill:var(--il-dark)}.il .salami{fill:var(--il-meat)}
+.il .jerky{fill:var(--il-dark)}.il .jerky2{fill:var(--il-roast)}
+.il .ring{fill:var(--il-fat);stroke:var(--il-red);stroke-width:2.4}.il .hole{fill:var(--card)}.il .seed{fill:none;stroke:var(--il-dark);stroke-width:1.6}
+.il .pouch{fill:var(--il-silver);stroke:var(--il-line);stroke-width:1.6}.il .seal{fill:none;stroke:var(--il-line);stroke-width:1.6}.il .snow{fill:none;stroke:var(--il-lid);stroke-width:2.6}
+.back{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--ok-bg);border:1.5px solid var(--ok-line);font-size:16px}
+.back[hidden]{display:none}
+.back a{font-weight:700}
+.kept{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:var(--bg);font-size:14px;color:var(--soft)}
+.kept button{font:inherit;font-size:14px;background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:2px 0}
+.result .ready{margin:10px 0 0;font-weight:700}
