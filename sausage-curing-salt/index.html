@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curing Salt Calculator: Sausage, Bacon, Cure #1 and Cure #2</title>
 <meta name="description" content="How much salt and curing salt for sausage, bacon or dried beef? Enter the meat weight, get salt and Cure #1, #2 or nitrite salt in grams, with the steps.">
-<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../style.css?v=7">
 <!-- appli -->
 <meta name="theme-color" content="#0f3e47">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -60,7 +60,8 @@
     <input id="nit" type="number" step="0.05" min="0" value="0.6" inputmode="decimal">
   </div>
 
-  <div class="result" id="out"></div>
+  <div class="result" id="out" aria-live="polite"></div>
+  <div class="safety" id="safety"></div>
   <div class="warn" id="warn"></div>
 </div>
 
@@ -99,10 +100,17 @@ var STEPS = {
 function calc() {
   var meat = num("meat") * TO_G[val("meatU")], pct = num("pct"), cure = val("cure");
   document.getElementById("euBox").style.display = cure === "eu" ? "" : "none";
-  var out = document.getElementById("out"), warn = document.getElementById("warn");
+  var out = document.getElementById("out"), warn = document.getElementById("warn"), safety = document.getElementById("safety");
+  var needsCure = kind === "salami" || kind === "whole" || kind === "bacon" || kind === "smoked";
+  safety.textContent = cure === "none" ? "" : "Curing salt is toxic in large amounts: weigh it on a scale that reads 0.1 g, never by the spoon, and keep it away from children.";
   if (!meat || !pct) { out.innerHTML = "Enter the meat weight and the salt % to see the amounts."; warn.textContent = ""; return; }
   var total = meat * pct / 100, html = "", ppm = 0, w = [];
-  if ((kind === "salami" || kind === "whole" || kind === "bacon" || kind === "smoked") && cure === "none") w.push("This product normally needs curing salt for safety.");
+  if (needsCure && cure === "none") w.push({
+    smoked: "Smoked or cooked sausage needs curing salt (Cure #1) for safety: pick it above. Without it, make fresh sausage and cook it within 2 days.",
+    salami: "Dry-cured salami needs curing salt (Cure #2 or nitrite curing salt) for safety: pick it above. Do not dry it without.",
+    whole: "Dried whole meat needs curing salt (Cure #2 or nitrite curing salt) for safety: pick it above. Do not dry it without.",
+    bacon: "Bacon needs curing salt (Cure #1) for safety: pick it above."
+  }[kind]);
   if (cure === "c1" || cure === "c2") {
     var c = meat * CURE_RATE, plain = Math.max(total - c, 0);
     if (total < c) w.push("The total salt is lower than the cure alone. Raise the salt %.");
@@ -124,14 +132,19 @@ function calc() {
   }
   var cap = cure === "eu" ? 120 : 160;
   if (ppm > cap) w.push(cure === "eu" ? "This adds more than 120 mg of nitrite per kg, the general EU limit since October 2025 (a few traditional products allow 150). Check the rules where you live, or replace part of the curing salt with plain salt." : "This gives more nitrite than the usual 156 ppm for sausages. Check the amounts.");
-  if (pct > 3.5) w.push("Above 3.5% salt, most sausages taste far too salty.");
-  if (STEPS[kind]) html += "<ol>" + STEPS[kind].map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>";
+  if (pct > 3.5) w.push("Above 3.5% salt, most sausages and cured meats taste far too salty.");
+  if (STEPS[kind] && !(needsCure && cure === "none")) html += "<ol>" + STEPS[kind].map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>";
+  if (kind === "bacon" && cure !== "none") {
+    var f = function (n) { var d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
+    html += '<p class="ready">Ready to rinse: ' + f(7) + ' to ' + f(10) + ', if you start today.</p>';
+  }
   out.innerHTML = html;
   warn.textContent = w.join(" ");
 }
 presets("what", function (d) { kind = d.kind; document.getElementById("pct").value = d.salt; document.getElementById("cure").value = d.cure; calc(); });
 live(["meat", "meatU", "pct", "cure", "nit"], calc);
 </script>
+<script src="../remember.js?v=3"></script>
 <!-- appli-bouton -->
 <script src="../ecran-accueil.js?v=fe6d9dea" defer></script>
 <!-- /appli-bouton -->
