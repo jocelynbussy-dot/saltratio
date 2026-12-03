@@ -6,6 +6,14 @@
 <title>Curing Salt Calculator: Sausage, Bacon, Cure #1 and Cure #2</title>
 <meta name="description" content="How much salt and curing salt for sausage, bacon or dried beef? Enter the meat weight, get salt and Cure #1, #2 or nitrite salt in grams, with the steps.">
 <link rel="stylesheet" href="../style.css?v=5">
+<!-- appli -->
+<meta name="theme-color" content="#0f3e47">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Salt Ratio">
+<link rel="stylesheet" href="../ecran-accueil.css?v=504774f7">
+<!-- /appli -->
 </head>
 <body>
 <header>
@@ -124,5 +132,8 @@ function calc() {
 presets("what", function (d) { kind = d.kind; document.getElementById("pct").value = d.salt; document.getElementById("cure").value = d.cure; calc(); });
 live(["meat", "meatU", "pct", "cure", "nit"], calc);
 </script>
+<!-- appli-bouton -->
+<script src="../ecran-accueil.js?v=fe6d9dea" defer></script>
+<!-- /appli-bouton -->
 </body>
 </html>
